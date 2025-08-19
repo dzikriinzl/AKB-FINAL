@@ -391,11 +391,9 @@ const styles = StyleSheet.create({
         width: 120,
         marginRight: 16,
         marginBottom: 3,
-        backgroundColor: '#fff',
         borderRadius: 16,
         padding: 0,
         alignItems: 'center',
-        elevation: 2,
         position: 'relative',
     },
     productImage: {
@@ -435,10 +433,8 @@ const styles = StyleSheet.create({
         width: 160,
         marginRight: 16,
         marginBottom: 3,
-        backgroundColor: '#fff',
         borderRadius: 16,
         padding: 0,
-        elevation: 2,
         position: 'relative',
     },
     saleImage: {

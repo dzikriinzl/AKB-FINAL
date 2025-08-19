@@ -91,10 +91,11 @@ const styles = StyleSheet.create({
         height: 55,
         borderWidth: 1,
         borderColor: '#ccc',
-        borderRadius: 8,
+        borderRadius: 4,
         paddingHorizontal: 12,
         backgroundColor: 'transparent',
         fontSize: 16,
+        color: '#000',
     },
     inputError: {
         borderColor: 'red',
@@ -107,7 +108,7 @@ const styles = StyleSheet.create({
     submitButton: {
         backgroundColor: '#E53935',
         borderRadius: 24,
-        paddingVertical: 14,
+        paddingVertical: 10,
         alignItems: 'center',
         marginTop: 12,
         elevation: 3,
@@ -118,8 +119,7 @@ const styles = StyleSheet.create({
     },
     submitButtonText: {
         color: '#fff',
-        fontSize: 18,
-        fontWeight: 'bold',
+        fontSize: 15,
         letterSpacing: 1,
     },
 });

@@ -2,7 +2,6 @@ import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from "react";
 import { ActivityIndicator, Alert, Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
-import { createUser } from '../services/authService';
 
 export default function Index() {
     const [name, setName] = useState("");
@@ -10,22 +9,6 @@ export default function Index() {
     const [password, setPassword] = useState("");
     const [loading, setLoading] = useState(false);
     const router = useRouter();
-    
-    const handleSignUp = async () => {
-        if (!name || !email || !password) {
-            Alert.alert('Error', 'Please fill all fields');
-            return;
-        }
-        setLoading(true);
-        const result = await createUser({ nama: name, email, password });
-        setLoading(false);
-        if (result.status === 'OK') {
-            Alert.alert('Success', 'Account created successfully');
-            router.push('/login');
-        } else {
-            Alert.alert('Error', result.message || 'Failed to create account');
-        }
-    };
 
     return (
         <View style={styles.container}>
@@ -72,7 +55,7 @@ export default function Index() {
             </TouchableOpacity>
 
             {/* Sign Up Button */}
-            <TouchableOpacity style={styles.signupButton} onPress={handleSignUp} disabled={loading}>
+            <TouchableOpacity style={styles.signupButton} onPress={() => router.push('/login')} disabled={loading}>
                 {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.signupButtonText}>SIGN UP</Text>}
             </TouchableOpacity>
 
@@ -123,10 +106,11 @@ const styles = StyleSheet.create({
         height: 55,
         borderWidth: 1,
         borderColor: '#ddd',
-        borderRadius: 8,
+        borderRadius: 4,
         paddingHorizontal: 12,
         backgroundColor: '#fff',
         fontSize: 16,
+        color: '#000',
     },
     checkMark: {
         position: 'absolute',
@@ -153,7 +137,7 @@ const styles = StyleSheet.create({
     signupButton: {
         backgroundColor: '#E53935',
         borderRadius: 24,
-        paddingVertical: 14,
+        paddingVertical: 10,
         alignItems: 'center',
         marginBottom: 28,
         elevation: 3,
@@ -164,8 +148,7 @@ const styles = StyleSheet.create({
     },
     signupButtonText: {
         color: '#fff',
-        fontSize: 18,
-        fontWeight: 'bold',
+        fontSize: 15,
         letterSpacing: 1,
     },
     socialText: {
@@ -182,7 +165,7 @@ const styles = StyleSheet.create({
     socialButton: {
         backgroundColor: '#fff',
         borderRadius: 12,
-        padding: 14,
+        padding: 20,
         marginHorizontal: 8,
         elevation: 2,
     },

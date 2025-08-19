@@ -3,30 +3,12 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import React, { useState } from "react";
 import { Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
-import { loginUser } from '../services/authService';
 
 export default function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [loading, setLoading] = useState(false);
     const router = useRouter();
-
-    const handleLogin = async () => {
-        if (!email || !password) {
-            alert('Please enter email and password');
-            return;
-        }
-        setLoading(true);
-        const result = await loginUser({ email, password });
-        setLoading(false);
-        if (result.status === 'OK' && result.data) {
-            await AsyncStorage.setItem('jwt_token', result.data);
-            alert('Login successful');
-            router.push('/home');
-        } else {
-            alert(result.message || 'Login failed');
-        }
-    };
 
     return (
         <View style={styles.container}>
@@ -70,7 +52,7 @@ export default function Login() {
             </TouchableOpacity>
 
             {/* Login Button */}
-            <TouchableOpacity style={styles.loginButton} onPress={handleLogin} disabled={loading}>
+            <TouchableOpacity style={styles.loginButton} onPress={() => router.push('/home')} disabled={loading}>
                 <Text style={styles.loginButtonText}>
                     {loading ? "Loading..." : "LOGIN"}
                 </Text>
@@ -123,10 +105,11 @@ const styles = StyleSheet.create({
         height: 55,
         borderWidth: 1,
         borderColor: '#ddd',
-        borderRadius: 8,
+        borderRadius: 4,
         paddingHorizontal: 12,
         backgroundColor: '#fff',
         fontSize: 16,
+        color: '#000',
     },
     loginRow: {
         flexDirection: 'row',
@@ -146,7 +129,7 @@ const styles = StyleSheet.create({
     loginButton: {
         backgroundColor: '#E53935',
         borderRadius: 24,
-        paddingVertical: 14,
+        paddingVertical: 10,
         alignItems: 'center',
         marginBottom: 28,
         elevation: 3,
@@ -157,8 +140,7 @@ const styles = StyleSheet.create({
     },
     loginButtonText: {
         color: '#fff',
-        fontSize: 18,
-        fontWeight: 'bold',
+        fontSize: 15,
         letterSpacing: 1,
     },
     socialText: {
@@ -175,7 +157,7 @@ const styles = StyleSheet.create({
     socialButton: {
         backgroundColor: '#fff',
         borderRadius: 12,
-        padding: 14,
+        padding: 20,
         marginHorizontal: 8,
         elevation: 2,
     },
